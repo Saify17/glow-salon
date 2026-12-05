@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { REVIEWS } from "../data/services";
 import Reveal from "./Reveal";
+import reviewAyesha from "../assets/avatars/review-ayesha.webp";
+import reviewFatima from "../assets/avatars/review-fatima.webp";
+import reviewSana from "../assets/avatars/review-sana.webp";
 
 function Stars({ rating }) {
   return (
@@ -11,7 +14,15 @@ function Stars({ rating }) {
   );
 }
 
-// Distinct gradient monogram per reviewer — no face photos needed.
+// Reviewer photos (Saify's pick) — only 3 reviewers have photos;
+// Mahnoor and Hira keep their gradient monogram.
+const REVIEWER_PHOTOS = {
+  "Ayesha Khan": reviewAyesha,
+  "Fatima Malik": reviewFatima,
+  "Sana Ahmed": reviewSana,
+};
+
+// Distinct gradient monogram per reviewer — fallback where no photo exists.
 const AVATAR_GRADIENTS = [
   "linear-gradient(135deg,#9d174d,#831843)",
   "linear-gradient(135deg,#be185d,#6b1236)",
@@ -86,13 +97,21 @@ export default function Reviews() {
               &ldquo;{current.text}&rdquo;
             </blockquote>
             <figcaption className="mt-6 flex items-center gap-3">
-              <span
-                className="flex h-12 w-12 items-center justify-center rounded-full text-base font-bold text-white shadow-md"
-                style={{ background: AVATAR_GRADIENTS[index % AVATAR_GRADIENTS.length] }}
-                aria-hidden="true"
-              >
-                {initials(current.name)}
-              </span>
+              {REVIEWER_PHOTOS[current.name] ? (
+                <img
+                  src={REVIEWER_PHOTOS[current.name]}
+                  alt={current.name}
+                  className="h-12 w-12 rounded-full object-cover shadow-md"
+                />
+              ) : (
+                <span
+                  className="flex h-12 w-12 items-center justify-center rounded-full text-base font-bold text-white shadow-md"
+                  style={{ background: AVATAR_GRADIENTS[index % AVATAR_GRADIENTS.length] }}
+                  aria-hidden="true"
+                >
+                  {initials(current.name)}
+                </span>
+              )}
               <span>
                 <span className="block text-sm font-semibold text-stone-900">
                   {current.name}
