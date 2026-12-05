@@ -79,7 +79,7 @@ export default function Hero({ onBook }) {
           <h1 className="font-display text-5xl font-bold leading-[1.05] text-stone-900 sm:text-6xl lg:text-7xl">
             Look good.
             <br />
-            <span className="text-gradient">Feel amazing.</span>
+            <span className="font-feel text-gold-gradient">Feel amazing.</span>
           </h1>
           <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-stone-600 sm:text-lg md:mx-0">
             Hair, skin, nails and bridal — done by expert hands in the heart
