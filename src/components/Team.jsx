@@ -1,37 +1,37 @@
 import Reveal from "./Reveal";
+import avatarAyesha from "../assets/avatars/avatar-ayesha.webp";
+import avatarZoya from "../assets/avatars/avatar-zoya.webp";
+import avatarNoor from "../assets/avatars/avatar-noor.webp";
+import avatarMaha from "../assets/avatars/avatar-maha.webp";
 
 const TEAM = [
   {
-    initials: "AR",
+    avatar: avatarAyesha,
     name: "Ayesha Raza",
     role: "Founder & Senior Stylist",
     specialty: "Precision cuts · bridal hair",
     years: "8 yrs experience",
-    gradient: "linear-gradient(135deg,#9d174d,#be185d)",
   },
   {
-    initials: "ZM",
+    avatar: avatarZoya,
     name: "Zoya Malik",
     role: "Hair Colour Specialist",
     specialty: "Balayage · keratin · gloss",
     years: "6 yrs experience",
-    gradient: "linear-gradient(135deg,#831843,#b08d57)",
   },
   {
-    initials: "NF",
+    avatar: avatarNoor,
     name: "Noor Fatima",
     role: "Skin & Facial Expert",
     specialty: "Glow facials · threading",
     years: "5 yrs experience",
-    gradient: "linear-gradient(135deg,#6b1236,#9d174d)",
   },
   {
-    initials: "MK",
+    avatar: avatarMaha,
     name: "Maha Khan",
     role: "Nail & Bridal Artist",
     specialty: "Gel nails · mehndi · party looks",
     years: "4 yrs experience",
-    gradient: "linear-gradient(135deg,#b08d57,#96703f)",
   },
 ];
 
@@ -55,13 +55,12 @@ export default function Team() {
         {TEAM.map((m, i) => (
           <Reveal key={m.name} delay={i * 90}>
             <article className="group rounded-3xl border border-stone-200/80 bg-white p-6 text-center shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-500/10">
-              <span
-                className="mx-auto flex h-20 w-20 items-center justify-center rounded-full font-display text-2xl font-bold text-white shadow-lg transition duration-300 group-hover:scale-110"
-                style={{ background: m.gradient }}
-                aria-hidden="true"
-              >
-                {m.initials}
-              </span>
+              <img
+                src={m.avatar}
+                alt={`${m.name} — ${m.role}`}
+                loading="lazy"
+                className="mx-auto h-28 w-28 rounded-full object-cover shadow-lg transition duration-300 group-hover:scale-110"
+              />
               <h3 className="mt-4 font-display text-xl font-bold text-stone-900">
                 {m.name}
               </h3>
