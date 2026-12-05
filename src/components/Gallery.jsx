@@ -2,6 +2,25 @@ import { useCallback, useEffect, useState } from "react";
 import { GALLERY } from "../assets/images";
 import Reveal from "./Reveal";
 
+// G1 FINAL (Saify, 2026-12-05) — masonry: CSS columns, mixed aspect
+// ratios in the same order as the G1 mockup, caption overlay on hover.
+const GALLERY_ASPECTS = [
+  "aspect-[4/5]",
+  "aspect-[4/3]",
+  "aspect-square",
+  "aspect-[4/3]",
+  "aspect-[4/5]",
+  "aspect-[4/3]",
+];
+const GALLERY_CAPTIONS = [
+  "The Studio",
+  "Styling Chairs",
+  "Tools of the Trade",
+  "Makeup Bar",
+  "Spa Corner",
+  "Bridal Details",
+];
+
 export default function Gallery({ onBook }) {
   const [lightbox, setLightbox] = useState(null); // index or null
 
@@ -39,20 +58,30 @@ export default function Gallery({ onBook }) {
         </p>
       </Reveal>
 
-      <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3">
+      <div className="mt-6 columns-2 gap-4 md:columns-3">
         {GALLERY.map((g, i) => (
-          <Reveal key={g.alt} delay={(i % 3) * 90}>
+          <Reveal key={g.alt} delay={(i % 3) * 90} className="mb-4 break-inside-avoid">
             <button
               onClick={() => setLightbox(i)}
-              className="group block w-full overflow-hidden rounded-3xl shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-500/15 focus:outline-none focus:ring-2 focus:ring-brand-400"
+              className="group block w-full overflow-hidden rounded-[20px] shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-500/15 focus:outline-none focus:ring-2 focus:ring-brand-400"
               aria-label={`View photo: ${g.alt}`}
             >
-              <img
-                src={g.src}
-                alt={g.alt}
-                loading="lazy"
-                className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-110"
-              />
+              <span className="relative block overflow-hidden">
+                <img
+                  src={g.src}
+                  alt={g.alt}
+                  loading="lazy"
+                  className={`${GALLERY_ASPECTS[i]} w-full object-cover transition duration-500 group-hover:scale-110`}
+                />
+                <span className="absolute inset-0 flex items-end bg-gradient-to-t from-brand-900/80 via-brand-900/0 to-transparent p-4 opacity-0 transition duration-300 group-hover:opacity-100">
+                  <span className="text-left text-white">
+                    <span className="block font-display text-lg font-bold">
+                      {GALLERY_CAPTIONS[i]}
+                    </span>
+                    <span className="text-xs text-white/80">Tap to see bigger</span>
+                  </span>
+                </span>
+              </span>
             </button>
           </Reveal>
         ))}
