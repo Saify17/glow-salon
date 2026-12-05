@@ -10,7 +10,7 @@ const POINTS = [
 
 export default function About() {
   return (
-    <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-14 sm:px-6">
+    <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-3 py-14 sm:px-6">
       <div className="grid items-center gap-10 md:grid-cols-2">
         {/* layered photo collage — 3D depth, no plain rectangles */}
         <Reveal className="relative">
