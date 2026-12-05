@@ -38,7 +38,7 @@ export default function AdminPanel({ onBack }) {
   });
 
   return (
-    <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+    <section className="mx-auto max-w-5xl px-3 py-10 sm:px-6">
       <button
         onClick={onBack}
         className="text-sm font-medium text-stone-500 hover:text-brand-600"
