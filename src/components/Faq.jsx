@@ -32,7 +32,7 @@ export default function Faq() {
   const [open, setOpen] = useState(0);
 
   return (
-    <section id="faq" className="mx-auto max-w-3xl scroll-mt-24 px-4 py-14 sm:px-6">
+    <section id="faq" className="mx-auto max-w-3xl scroll-mt-24 px-3 py-14 sm:px-6">
       <Reveal>
         <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-brand-600">
           Good to know
