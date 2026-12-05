@@ -1,0 +1,149 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Deep rose / burgundy palette — v4 (was bubblegum pink in v3).
+     Neutrals + warm cream do the heavy lifting; rose is a restrained accent. */
+  --color-brand-50: #fdf2f5;
+  --color-brand-100: #f9e2e9;
+  --color-brand-200: #f3c9d6;
+  --color-brand-300: #e29bb0;
+  --color-brand-400: #c96d8b;
+  --color-brand-500: #be185d;
+  --color-brand-600: #9d174d;
+  --color-brand-700: #831843;
+  --color-brand-800: #651233;
+  --color-brand-900: #4a0d26;
+
+  /* Subtle gold accent — used sparingly (sparkles, stars, hairlines). */
+  --color-gold-300: #d9b96a;
+  --color-gold-400: #c9a227;
+  --color-gold-500: #b08d57;
+  --color-gold-600: #96703f;
+
+  --color-blush: #fdf9f3;
+  --color-cream: #fdf9f3;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 8s ease-in-out infinite;
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-spin-slow: spin 14s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-blush);
+  color: #1c1917;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-brand-200);
+}
+
+/* ── Deep-rose gradient helpers ────────────────────────────────────────── */
+.bg-gradient-brand {
+  background-image: linear-gradient(135deg, #831843 0%, #9d174d 50%, #be185d 100%);
+}
+
+.bg-gradient-brand-soft {
+  background-image: linear-gradient(135deg, #fdf9f3 0%, #f7ece3 55%, #f3e2d8 100%);
+}
+
+.text-gradient {
+  background-image: linear-gradient(120deg, #831843 0%, #9d174d 55%, #be185d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Scroll reveal (IntersectionObserver adds .is-visible) ────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-float,
+  .animate-float-slow,
+  .animate-marquee,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+}
+
+/* ── Marquee strip ─────────────────────────────────────────────────────── */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ── Floating decorative bits ──────────────────────────────────────────── */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float 8s ease-in-out infinite;
+}
+
+/* ── Feathered hero photo (v4) ───────────────────────────────────────────
+   The hero photo fades softly into the warm-ivory background on every side:
+   no mask, no ring, no rectangle, no hard edge — photo and background read
+   as one piece. Applied to the wrapper so the inner image can still zoom. */
+.feathered-photo {
+  -webkit-mask-image: radial-gradient(ellipse 96% 94% at 50% 50%, #000 55%, transparent 97%);
+  mask-image: radial-gradient(ellipse 96% 94% at 50% 50%, #000 55%, transparent 97%);
+}
+
+/* Soft warm glow behind the hero visual */
+.blob-bg {
+  background-image: radial-gradient(circle at 30% 20%, #f3e2d8 0%, transparent 55%),
+    radial-gradient(circle at 75% 80%, #f9e2e9 0%, transparent 50%),
+    radial-gradient(circle at 85% 15%, #f7ece3 0%, transparent 45%);
+}
+
+/* Hide scrollbars for horizontal chip rows */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
