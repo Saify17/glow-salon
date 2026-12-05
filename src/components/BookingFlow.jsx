@@ -96,7 +96,7 @@ export default function BookingFlow({ preselectedServiceId, onDone }) {
   // ── Step 4: confirmation ────────────────────────────────────────────────
   if (step === 4 && saved) {
     return (
-      <section className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
+      <section className="mx-auto max-w-2xl px-3 py-12 sm:px-6">
         <div className="rounded-3xl border border-green-200 bg-white p-6 text-center shadow-sm sm:p-8">
           <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-3xl text-green-600">
             ✓
@@ -159,7 +159,7 @@ export default function BookingFlow({ preselectedServiceId, onDone }) {
 
   // ── Steps 1–3 ────────────────────────────────────────────────────────────
   return (
-    <section className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <section className="mx-auto max-w-3xl px-3 py-10 sm:px-6">
       <button
         onClick={onDone}
         className="text-sm font-medium text-stone-500 hover:text-brand-600"
