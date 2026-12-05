@@ -44,7 +44,7 @@ export default function Gallery({ onBook }) {
   }, [lightbox, close, step]);
 
   return (
-    <section id="gallery" className="bg-gradient-brand-soft mx-auto max-w-6xl scroll-mt-24 rounded-[2.5rem] px-4 py-14 sm:px-6">
+    <section id="gallery" className="bg-gradient-brand-soft mx-auto max-w-6xl scroll-mt-24 rounded-[2.5rem] px-3 py-14 sm:px-6">
       <Reveal>
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-600">
           Take a look around
