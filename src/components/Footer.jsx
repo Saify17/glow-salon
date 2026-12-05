@@ -4,7 +4,7 @@ export default function Footer({ onBook, onAdmin }) {
   return (
     <footer className="mt-8 bg-stone-900 text-stone-300">
       <div className="h-1 bg-gradient-brand" aria-hidden="true" />
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-3 sm:px-6">
+      <div className="mx-auto grid max-w-6xl gap-8 px-3 py-12 sm:grid-cols-3 sm:px-6">
         <div>
           <p className="font-display text-2xl font-bold text-white">
             Glow Salon <span className="text-gradient">✦</span>
@@ -53,7 +53,7 @@ export default function Footer({ onBook, onAdmin }) {
           </div>
         </div>
       </div>
-      <div className="border-t border-stone-800 py-4 text-center text-xs text-stone-500">
+      <div className="border-t border-stone-800 px-3 py-4 text-center text-xs text-stone-500">
         © 2026 Glow Salon — Demo project with a fictional brand, built to
         showcase a salon booking website.
       </div>
