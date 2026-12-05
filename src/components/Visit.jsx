@@ -53,7 +53,7 @@ export default function Visit({ onBook }) {
   ];
 
   return (
-    <section id="visit" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-14 sm:px-6">
+    <section id="visit" className="mx-auto max-w-6xl scroll-mt-24 px-3 py-14 sm:px-6">
       <Reveal>
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-600">
           Find us
