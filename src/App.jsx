@@ -35,7 +35,7 @@ function HowItWorks() {
   ];
   return (
     <section className="border-y border-brand-100 bg-white">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <div className="mx-auto max-w-6xl px-3 py-12 sm:px-6">
         <Reveal>
           <h2 className="font-display text-2xl font-bold text-stone-900 sm:text-3xl">
             Booking takes less than a minute
