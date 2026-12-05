@@ -13,3 +13,12 @@
   font-display: swap;
   src: url('/fonts/playfair-display-500.woff2') format('woff2-variations');
 }
+/* Alex Brush — G1 FINAL for "Feel amazing." (OFL, bundled so it renders
+   offline and under the /glow-salon/ base; Vite emits it as a hashed asset). */
+@font-face {
+  font-family: 'Alex Brush';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/AlexBrush-Regular.ttf') format('truetype');
+}
