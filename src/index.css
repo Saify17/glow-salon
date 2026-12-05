@@ -3,6 +3,7 @@
 
 @theme {
   --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-feel: "Alex Brush", "Playfair Display", cursive;
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Deep rose / burgundy palette — v4 (was bubblegum pink in v3).
@@ -75,6 +76,15 @@ body {
   color: transparent;
 }
 
+/* Gold gradient for "Feel amazing." (G1 FINAL) — deeper golds than the
+   G1 mockup's light gold, so the script stays readable on the cream hero. */
+.text-gold-gradient {
+  background-image: linear-gradient(100deg, #96703f 0%, #c9a227 48%, #b08d57 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 /* ── Scroll reveal (IntersectionObserver adds .is-visible) ────────────── */
 .reveal {
   opacity: 0;
@@ -137,6 +147,25 @@ body {
   background-image: radial-gradient(circle at 30% 20%, #f3e2d8 0%, transparent 55%),
     radial-gradient(circle at 75% 80%, #f9e2e9 0%, transparent 50%),
     radial-gradient(circle at 85% 15%, #f7ece3 0%, transparent 45%);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.46);
+  backdrop-filter: blur(16px) saturate(1.25);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 32px rgba(131, 24, 67, 0.14);
+}
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.64);
+}
+
+/* W1 FINAL — frosted-glass panel for Visit Us (glass over blurred photo). */
+.visit-glass {
+  background: rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(20px) saturate(1.35);
+  -webkit-backdrop-filter: blur(20px) saturate(1.35);
+  border-left: 1px solid rgba(255, 255, 255, 0.65);
 }
 
 /* Hide scrollbars for horizontal chip rows */
