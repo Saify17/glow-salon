@@ -85,6 +85,15 @@ body {
   color: transparent;
 }
 
+/* Light gold gradient for "Feel amazing." on the H1-fixed hero — the
+   mockup's light gold, readable on the dark rose photo. */
+.text-gold-gradient-light {
+  background-image: linear-gradient(100deg, #f3d38a 0%, #d9b96a 45%, #f7e3b0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 /* ── Scroll reveal (IntersectionObserver adds .is-visible) ────────────── */
 .reveal {
   opacity: 0;
