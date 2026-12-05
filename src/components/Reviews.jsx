@@ -61,7 +61,7 @@ export default function Reviews() {
   return (
     <section
       id="reviews"
-      className="mx-auto max-w-6xl scroll-mt-24 px-4 py-14 sm:px-6"
+      className="mx-auto max-w-6xl scroll-mt-24 px-3 py-14 sm:px-6"
     >
       <Reveal>
         <div className="flex flex-wrap items-end justify-between gap-3">
