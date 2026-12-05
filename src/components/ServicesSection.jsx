@@ -27,7 +27,7 @@ export default function ServicesSection({ onBookService }) {
         <div className="absolute inset-0 bg-blush/85" />
       </div>
 
-      <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <div className="relative mx-auto max-w-6xl px-3 py-14 sm:px-6">
         <Reveal>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-600">
             What we do
